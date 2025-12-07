@@ -197,18 +197,4 @@ Example:
 - Time Complexity: O(1).
 - Space Complexity: O(1).
 
-⚖️ Efficiency Summary
-|  |  |  |  |  | 
-|  |  |  |  |  | 
-|  |  |  |  |  | 
-|  |  |  |  |  | 
-|  |  |  |  |  | 
-|  |  |  |  |  | 
-
-
-
-👉 Shiv, you’ve nailed the bitwise trick in Q1 and Q5. For Q2–Q4, your solutions work but can be optimized using logarithms or bit shifts.
-Would you like me to rewrite Q2–Q4 in their optimal O(1) or O(log n) forms so you can compare them side by side with your current versions?
-
-
 ---
