@@ -69,6 +69,19 @@ function isNextPowerOfTwo(n){
 // - Input: `5` → Output: `8` 
 // - Input: `9` → Output: `16`
 console.log(isNextPowerOfTwo(9))
+
+// **Optimal Solution**
+function nextPowerOfTwo(n){
+  if(n < 1) return 1;
+  // Use Math.log2 to find exponent, then round up
+  return Math.pow(2, Math.ceil(Math.log2(n)));
+}
+
+// ⏱ Complexity
+// - Time: O(1)
+// - Space: O(1)
+// - Much faster than incrementing n in a loop.
+
 ```
 ---
 
@@ -96,6 +109,18 @@ function CountPowerOfTwo(n){
 console.log(CountPowerOfTwo(30))
 // Big(o) - n
 
+// Optimal solution
+function countPowersOfTwo(n){
+  if(n < 1) return 0;
+  // The count is simply floor(log2(n)) + 1
+  return Math.floor(Math.log2(n)) + 1;
+}
+// ⏱ Complexity
+// - Time: O(1)
+// - Space: O(1)
+// - No need to loop through all numbers — just use logarithms.
+
+
 ```
 
 ---
@@ -120,6 +145,19 @@ function LargestPowrOfTwo(n){
 
 console.log(LargestPowrOfTwo(30))
 
+// Optimal solution
+function largestPowerOfTwo(n){
+  if(n < 1) return 0;
+  // Use floor(log2(n)) to get exponent
+  return Math.pow(2, Math.floor(Math.log2(n)));
+}
+
+// ⏱ Complexity
+// - Time: O(1)
+// - Space: O(1)
+// - Much faster than decrementing until you hit a power of two.
+
+
 ```
 ---
 
@@ -132,13 +170,45 @@ Given an integer `n`, determine if it can be expressed as the sum of **distinct 
 - Input: `7` → Output: `true` (7 = 4 + 2 + 1)  
 - Input: `0` → Output: `false`
 
+**Solution**:
+👉 Actually, every positive integer can be expressed uniquely as a sum of distinct powers of two (this is exactly what binary representation means).
+So the only tricky case is n <= 0.
+
+```js
+function subsetSumPowerOfTwo(n){
+  if(n <= 0) return false;
+  // Every positive integer has a unique binary representation
+  // which is a sum of distinct powers of two.
+  return true;
+}
+
+console.log(subsetSumPowerOfTwo(10)) // true
+console.log(subsetSumPowerOfTwo(7))  // true
+console.log(subsetSumPowerOfTwo(0))  // false
+
+```
+
+🔎 Explanation
+- Binary representation of n directly shows which powers of two sum to it.
+Example:
+- 10 = 1010₂ = 8 + 2
+- 7 = 0111₂ = 4 + 2 + 1
+- Therefore, all positive integers are valid.
+- Time Complexity: O(1).
+- Space Complexity: O(1).
+
+⚖️ Efficiency Summary
+|  |  |  |  |  | 
+|  |  |  |  |  | 
+|  |  |  |  |  | 
+|  |  |  |  |  | 
+|  |  |  |  |  | 
+|  |  |  |  |  | 
+
+
+
+👉 Shiv, you’ve nailed the bitwise trick in Q1 and Q5. For Q2–Q4, your solutions work but can be optimized using logarithms or bit shifts.
+Would you like me to rewrite Q2–Q4 in their optimal O(1) or O(log n) forms so you can compare them side by side with your current versions?
+
+
 ---
-
-⚖️ Once you provide your **JS solutions**, I’ll break down:
-- **Time Complexity** (Big-O notation)  
-- **Space Complexity** (stack/loop usage, memory efficiency)  
-- Whether your approach is **optimal** or if there’s a faster alternative (like bitwise tricks).
-
----
-
-Would you like me to also sprinkle in a **bonus bitwise-only version** for each question after you solve them, so you can compare your loop/recursion approach with the most efficient one?
