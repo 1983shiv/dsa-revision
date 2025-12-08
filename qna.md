@@ -198,3 +198,270 @@ Example:
 - Space Complexity: O(1).
 
 ---
+
+## Recursive
+### 🔹 What is Factorial?
+The factorial of a number `n` (written as `n!`) is the product of all positive integers less than or equal to `n`.
+
+\[
+n! = n \cdot (n-1) \cdot (n-2) \cdot \dots \cdot 1
+\]
+
+Special case:
+\[
+0! = 1
+\]
+
+---
+
+### 🔹 Recursive Definition
+Factorial can be defined recursively as:
+
+\[
+n! =
+\begin{cases}
+1 & \text{if } n = 0 \text{ or } n = 1 \\
+n \cdot (n-1)! & \text{if } n > 1
+\end{cases}
+\]
+
+---
+### Factorial soluiton with loop
+```js
+function factorial(n){
+  // if(n < 0){ return 1}
+  if(n < 2 || n === 0){
+    return 1;
+  }
+  let fact = 1;
+  for (let i = 2; i <=n; i++){
+    fact = fact * i;
+  }
+  return fact;
+}
+console.log(factorial(6)) // 720
+```
+
+### 🔹 Recursive Function in JavaScript
+```js
+function factorial(n) {
+  if (n === 0 || n === 1) {
+    return 1; // base case
+  }
+  return n * factorial(n - 1); // recursive case
+}
+
+console.log(factorial(5)); // Output: 120
+```
+
+---
+
+### 🔹 Example Walkthrough: factorial(5)
+
+Let’s trace it step by step:
+
+1. `factorial(5)`  
+   → `5 * factorial(4)`
+
+2. `factorial(4)`  
+   → `4 * factorial(3)`
+
+3. `factorial(3)`  
+   → `3 * factorial(2)`
+
+4. `factorial(2)`  
+   → `2 * factorial(1)`
+
+5. `factorial(1)`  
+   → returns `1` (base case)
+
+Now substitute back:
+
+\[
+factorial(5) = 5 \cdot (4 \cdot (3 \cdot (2 \cdot 1)))
+\]
+
+\[
+= 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120
+\]
+
+---
+
+### 🔹 Complexity
+- **Time Complexity:** O(n) → because it makes `n` recursive calls.  
+- **Space Complexity:** O(n) → due to the recursion stack.
+
+---
+
+## 🔹 What is the Fibonacci Sequence?
+The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones.
+
+\[
+F(n) = F(n-1) + F(n-2)
+\]
+
+Starting values (base cases):
+\[
+F(0) = 0, \quad F(1) = 1
+\]
+
+So the sequence looks like:
+\[
+0, 1, 1, 2, 3, 5, 8, 13, 21, \dots
+\]
+
+---
+
+## 🔹 Recursive Definition
+\[
+F(n) =
+\begin{cases}
+0 & \text{if } n = 0 \\
+1 & \text{if } n = 1 \\
+F(n-1) + F(n-2) & \text{if } n > 1
+\end{cases}
+\]
+
+---
+### 🔹 Solution via Loop Function 
+```js
+function Fibonacci(n){
+  let seq = [0, 1]
+  for (let i = 2; i< n; i++){
+    seq.push(seq[i-1]+seq[i-2])
+  }
+  return seq;
+}
+
+console.log(Fibonacci(10)) // (10) [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+```
+
+### 🔹 Recursive Function in JavaScript
+```js
+function fibonacci(n) {
+  if (n === 0) return 0;   // base case
+  if (n === 1) return 1;   // base case
+  return fibonacci(n - 1) + fibonacci(n - 2); // recursive case
+}
+
+console.log(fibonacci(5)); // Output: 5
+console.log(fibonacci(7)); // Output: 13
+```
+### fibonacci sequence (array) via recursive
+```js
+
+function recursiveFibnacciArr(n){
+  // F(n) = F(n-1) + F(n-2)
+  let sequence = [0, 1];
+  if( n < 2){
+    return sequence;
+  }
+  let i = 2;
+  while(i < n) {
+    sequence.push(recursiveFibnacci(i-1) + recursiveFibnacci(i-2))
+    i++
+  }
+  return sequence;
+}
+
+console.log(recursiveFibnacciArr(5)) // (5) [0, 1, 1, 2, 3]
+```
+
+
+### Optimized Memoized Fibonacci in JavaScript
+```js
+function fibonacciMemo(n, memo = {}) {
+  if (n === 0) return 0;
+  if (n === 1) return 1;
+
+  // If already computed, return from memo
+  if (memo[n]) return memo[n];
+
+  // Otherwise compute and store in memo
+  memo[n] = fibonacciMemo(n - 1, memo) + fibonacciMemo(n - 2, memo);
+  return memo[n];
+}
+
+console.log(fibonacciMemo(5));  // Output: 5
+console.log(fibonacciMemo(10)); // Output: 55
+console.log(fibonacciMemo(40)); // Output: 102334155
+
+```
+---
+
+### 🔹 Example Walkthrough: fibonacci(5)
+
+1. `fibonacci(5)`  
+   → `fibonacci(4) + fibonacci(3)`
+
+2. `fibonacci(4)`  
+   → `fibonacci(3) + fibonacci(2)`
+
+3. `fibonacci(3)`  
+   → `fibonacci(2) + fibonacci(1)`
+
+4. `fibonacci(2)`  
+   → `fibonacci(1) + fibonacci(0)`  
+   → `1 + 0 = 1`
+
+Now substitute back:
+
+- `fibonacci(3) = 1 + 1 = 2`  
+- `fibonacci(4) = 2 + 1 = 3`  
+- `fibonacci(5) = 3 + 2 = 5`
+
+✅ Result: `5`
+
+---
+
+### 🔹 Complexity
+- **Time Complexity:** O(2^n) → because each call branches into two more calls.  
+- **Space Complexity:** O(n) → due to recursion stack depth.  
+
+⚡ Recursive Fibonacci is elegant but inefficient for large `n`.  
+👉 Optimizations include **memoization** or **iterative approach** (O(n)).
+
+---
+
+## Prime Numbers
+
+```js
+function isPrime(n){
+  let divisibleby = 1;
+  if ( n < 2) { return false}
+  for (let i = 2; i < n; i++){
+    if(n%i === 0){
+      divisibleby = i;
+      return {"divisibleby" : divisibleby, "condition" : false}
+    }
+  }
+  return {"divisibleby" : divisibleby, "condition" : true}
+}
+
+console.log(isPrime(133)) // (2) {divisibleby: 7, condition: false}
+console.log(isPrime(5)) // {divisibleby: 1, condition: true}
+
+// Optimal solution
+
+function isPrime(n) {
+  if (n <= 1) return false;   // not prime
+  if (n === 2) return true;   // 2 is prime
+  if (n % 2 === 0) return false; // even numbers > 2 are not prime
+
+  // check divisibility up to sqrt(n)
+  for (let i = 3; i <= Math.sqrt(n); i += 2) {
+    if (n % i === 0) return false;
+  }
+  return true;
+}
+
+console.log(isPrime(133)) // false
+
+// 🔹 Complexity
+// - Time Complexity: O(√n) → because we only check up to the square root.
+// - Space Complexity: O(1) → no extra memory used.
+
+```
+
+👉 So prime numbers are the building blocks of integers, and efficient checking is crucial in algorithms, cryptography, and number theory.
+Would you like me to also show you how to generate all prime numbers up to n using the Sieve of Eratosthenes (much faster for ranges)?
